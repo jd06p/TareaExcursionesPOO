@@ -17,12 +17,9 @@ public class ConexionBD {
     //     MySQL  -> jdbc:mysql://<servidor>:<puerto>/<base_de_datos>
     //     Oracle -> jdbc:oracle:thin:@<servidor>:<puerto>/<servicio>
     // =====================================================================
-    private static final String URL = "";
-    private static final String USUARIO = "";
-    private static final String CLAVE = "";
-
-    private ConexionBD() {
-    }
+    private static final String URL = "jdbc:oracle:thin:@192.168.1.86:1521/xepdb1";
+    private static final String USUARIO = "system";
+    private static final String CLAVE = "admin123";
 
     /**
      * @return una conexión abierta a la base de datos. Quien la utiliza debe cerrarla.
@@ -31,4 +28,5 @@ public class ConexionBD {
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
+
 }

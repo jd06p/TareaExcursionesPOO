@@ -27,11 +27,12 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- ==========================================================
-             EA3: agrega aquí la dependencia del conector JDBC del
-             motor de base de datos que utilices (MySQL u Oracle).
-             ========================================================== -->
 
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+            <version>23.3.0.23.09</version>
+        </dependency>
     </dependencies>
 
     <build>

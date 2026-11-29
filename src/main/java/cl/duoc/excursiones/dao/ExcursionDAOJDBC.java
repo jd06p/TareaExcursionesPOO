@@ -114,6 +114,83 @@ public class ExcursionDAOJDBC implements ExcursionDAO {
     @Override
     public void actualizar(Excursion excursion) throws PersistenciaException {
 
+        // Validar que la excursion no sea nula
+        if (excursion == null) {
+            throw new PersistenciaException(
+                    "No se puede actualizar una excursion nula");
+        }
+
+        // Validar que tenga un identificador valido
+        if (excursion.getId() <= 0) {
+            throw new PersistenciaException(
+                    "No se puede actualizar una excursion sin identificador valido");
+        }
+
+        // Sentencia SQL parametrizada
+        String sql = "UPDATE excursion SET "
+                + "id_tipo = ?, "
+                + "codigo = ?, "
+                + "participantes = ?, "
+                + "distancia_km = ?, "
+                + "desnivel_metros = ?, "
+                + "guia_bilingue = ?, "
+                + "seguro_incluido = ?, "
+                + "duracion_horas = ? "
+                + "WHERE id = ?";
+
+
+        // Abrir la conexion y preparar la sentencia SQL
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+
+            // Asignar los atributos comunes
+            ps.setString(2, excursion.getCodigo());
+            ps.setInt(3, excursion.getParticipantes());
+            ps.setDouble(4, excursion.getDistanciaKm());
+
+
+            // Asignar los atributos especificos segun el tipo
+            if (excursion instanceof Trekking trekking) {
+
+                ps.setInt(1, ID_TIPO_TREKKING);
+                ps.setDouble(5, trekking.getDesnivelMetros());
+                ps.setInt(6, trekking.isGuiaBilingue() ? 1 : 0);
+                ps.setInt(7, trekking.isSeguroIncluido() ? 1 : 0);
+                ps.setNull(8, Types.NUMERIC);
+
+            } else if (excursion instanceof Kayak kayak) {
+
+                ps.setInt(1, ID_TIPO_KAYAK);
+                ps.setNull(5, Types.NUMERIC);
+                ps.setNull(6, Types.NUMERIC);
+                ps.setNull(7, Types.NUMERIC);
+                ps.setDouble(8, kayak.getDuracionHoras());
+
+            } else {
+
+                throw new PersistenciaException(
+                        "No fue posible actualizar: tipo de excursion no soportado");
+
+            }
+
+            // Asignar el identificador del registro a actualizar
+            ps.setInt(9, excursion.getId());
+
+            // Ejecutar la actualizacion
+            int filasAfectadas = ps.executeUpdate();
+
+            // Verificar que el registro exista
+            if (filasAfectadas == 0) {
+                throw new PersistenciaException(
+                        "No fue posible actualizar: no existe una excursion con el ID "
+                                + excursion.getId());
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException(
+                    "No fue posible actualizar la excursion.", e);
+        }
     }
 
     @Override

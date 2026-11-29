@@ -196,5 +196,35 @@ public class ExcursionDAOJDBC implements ExcursionDAO {
     @Override
     public void eliminar(int id) throws PersistenciaException {
 
+        // Validar que el identificador sea valido
+        if (id <= 0) {
+            throw new PersistenciaException(
+                    "No se puede eliminar una excursion sin identificador valido");
+        }
+
+        // Sentencia SQL parametrizada
+        String sql = "DELETE FROM excursion WHERE id = ?";
+
+        // Abrir la conexion y preparar la sentencia SQL
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            // Asignar el identificador del registro
+            ps.setInt(1, id);
+
+            // Ejecutar la eliminacion
+            int filasAfectadas = ps.executeUpdate();
+
+            // Verificar que el registro exista
+            if (filasAfectadas == 0) {
+                throw new PersistenciaException(
+                        "No fue posible eliminar: no existe una excursion con el ID "
+                                + id);
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException(
+                    "No fue posible eliminar la excursion.", e);
+        }
     }
 }

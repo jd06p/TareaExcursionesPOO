@@ -16,8 +16,10 @@ public class ExcursionDAOJDBC implements ExcursionDAO {
     @Override
     public List<Excursion> obtenerTodos() throws PersistenciaException {
         String sql = "SELECT id, id_tipo, codigo, participantes, distancia_km,"
-                + "desnivel_metros, guia_bilingue, seguro_incluido, duracion_horas"
-                + "FROM excursion ORDER BY id";
+         + "desnivel_metros, guia_bilingue, seguro_incluido, duracion_horas "
+         + "FROM excursion ORDER BY id";
+
+
 
         List<Excursion> lista = new ArrayList<>();
 
@@ -69,11 +71,10 @@ public class ExcursionDAOJDBC implements ExcursionDAO {
             throw new PersistenciaException("No se puede agregar una excursion nula");
         }
 
-        String sql = "INSERT INTO excursion"
-                + "(id_tipo, codigo, participantes, distancia_km,"
-                + "desnivel_metros, guia_bilingue, seguro_incluido, duracion_horas"
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
+        String sql = "INSERT INTO excursion "
+                 + "(id_tipo, codigo, participantes, distancia_km, "
+                 + "desnivel_metros, guia_bilingue, seguro_incluido, duracion_horas) "
+                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, new String[]{"id"})){
 

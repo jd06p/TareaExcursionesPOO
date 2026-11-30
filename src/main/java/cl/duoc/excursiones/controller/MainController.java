@@ -1,6 +1,7 @@
 package cl.duoc.excursiones.controller;
 
 import cl.duoc.excursiones.dao.ExcursionDAO;
+import cl.duoc.excursiones.dao.ExcursionDAOJDBC;
 import cl.duoc.excursiones.dao.PersistenciaException;
 import cl.duoc.excursiones.model.Excursion;
 import cl.duoc.excursiones.model.Kayak;
@@ -17,6 +18,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+
 import java.util.Locale;
 
 /**
@@ -30,7 +32,7 @@ public class MainController {
     //      (por ejemplo: = new MiImplementacionDAO();).
     //      No es necesario modificar ninguna otra parte de esta clase.
     // =====================================================================
-    private final ExcursionDAO dao = null;
+    private final ExcursionDAO dao = new ExcursionDAOJDBC();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
